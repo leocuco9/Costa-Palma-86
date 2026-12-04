@@ -26,19 +26,21 @@
     '<div id="world"></div><div class="grain"></div>',
     '<div id="hud">',
       '<div class="brand"><div class="badge">☼</div><div><div class="brand-name">COSTA PALMA <b>86</b></div><div class="brand-sub">CIUDAD ABIERTA · VERANO PERMANENTE</div></div></div>',
-      '<nav class="nav"><button id="free" class="active">Paseo</button><button id="jobs-button">Encargos</button><button id="city-button">La ciudad</button></nav>',
+      '<nav class="nav"><button id="free" class="active">Paseo</button><button id="jobs-button">Encargos</button><button id="city-button">La ciudad</button><button id="shop-button">Armería · B</button></nav>',
       '<section class="mission"><div class="eyebrow" id="mission-kicker">A tu aire</div><div class="mission-title" id="mission-title">El volante es tuyo</div><div class="mission-copy" id="mission-copy">Recorre la ciudad a tu ritmo, visita el paseo y encuentra las luces de la costa.</div><div class="mission-bottom"><span id="objective">Sin prisa, sin destino</span><span class="tag" id="mission-tag">MODO LIBRE</span></div></section>',
       '<div class="right"><div class="mapbox"><div class="maphead"><span id="district-name">COSTA PALMA</span><b>N</b></div><canvas id="map"></canvas></div><div class="weather" id="clock-display">☀ &nbsp;18:00 · BRISA DEL SUR</div><div class="wanted" id="wanted" role="status">SIN ALERTA</div></div>',
       '<div class="stats"><div class="stat"><div class="stat-label">DINERO</div><div class="stat-value money" id="money">$ 0</div></div><div class="stat"><div class="stat-label" id="movement-mode">A PIE</div><div class="stat-value"><span id="speed">0</span> <small>km/h</small></div></div></div>',
       '<div class="controls"><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><span id="move-hint">moverse</span><span class="slash"></span><kbd class="car-key">F</kbd><span id="car-hint">coche</span><kbd class="door-key">E</kbd><span class="door-key">interactuar</span><span class="slash long"></span><kbd>ESPACIO</kbd><span class="long" id="space-hint">saltar</span><kbd>C</kbd><span class="long">cámara</span><kbd>M</kbd><span class="long">misiones</span></div>',
       '<div id="door-prompt" role="status" hidden><kbd>E</kbd><span id="door-caption"></span></div>',
       '<div class="mouse-status hidden" id="mouse-status"><span id="mouse-message">Ratón bloqueado · ESC menú</span><button class="hidden" id="mouse-capture">Bloquear ratón</button></div>',
+      '<div class="combat-hud"><div>VIDA <b id="health-value">100</b><div class="health-track"><span id="health-fill"></span></div></div><div id="weapon-label">Sin arma · B armería</div><div id="ammo-value">B para comprar</div><small>Clic / J disparar · R recargar · 1 / 2 arma</small></div><div id="crosshair" aria-hidden="true">+</div><div id="damage-overlay"></div><div id="defeat-message" hidden></div>',
       '<div id="toast"></div>',
     '</div>',
-    '<section class="screen" id="start"><div class="panel"><div class="panel-kicker">Costa del Sol · 1986</div><h1>Costa<br><span>Palma 86</span></h1><p>Del cine Astor al paseo marítimo. Roba los coches que pide Robin o atraca los bancos de las dos islas.</p><div class="mode-grid"><button class="mode-card" id="start-free"><strong>Modo libre</strong></button><button class="mode-card" id="start-job"><strong>Robar para Robin</strong></button></div><div class="note">Enter para jugar · E en las puertas · Esc para pausar</div></div></section>',
+    '<section class="screen" id="start"><div class="panel"><div class="panel-kicker">Costa del Sol · 1986</div><h1>Costa<br><span>Palma 86</span></h1><p>Del cine Astor al paseo marítimo. Roba para Robin, atraca bancos y escapa de la policía. B abre la armería para comprar armas con el dinero del juego.</p><div class="mode-grid"><button class="mode-card" id="start-free"><strong>Modo libre</strong></button><button class="mode-card" id="start-job"><strong>Robar para Robin</strong></button></div><div class="note">Enter para jugar · E en las puertas · Esc para pausar</div></div></section>',
     '<section class="screen hidden" id="pause-screen"><div class="panel"><div class="panel-kicker">Costa Palma 86 · descanso</div><h1 style="font-size:42px">En <span>pausa</span></h1><p>El ratón está libre. Al continuar volverá a controlar la cámara en todas las direcciones.</p><button class="pause-primary" id="resume-game">Continuar y capturar ratón</button><div class="pause-actions"><button id="pause-jobs">Encargos de Robin</button><button id="pause-city">Mapa de la ciudad</button></div><label class="sensitivity" for="look-sensitivity"><span>Sensibilidad del ratón</span><output id="sensitivity-value">1.0×</output><input id="look-sensitivity" type="range" min="0.5" max="2" step="0.1" value="1"></label><div class="pause-note"><span><kbd>ENTER</kbd> continuar</span><span><kbd>V</kbd> gráficos</span><span><kbd>T</kbd> radio</span><span><kbd>C</kbd> cámara</span></div></div></section>',
     '<section class="screen hidden" id="jobs"><div class="panel"><button class="close" id="jobs-close" aria-label="Cerrar">×</button><div class="panel-kicker">Coches concretos · dinero rápido</div><h1 style="font-size:37px;margin-top:12px">Los encargos de<br><span>Robin</span></h1><p>Robin paga por el modelo y color exactos. Mantén F junto al coche, pierde la alerta y aparca en su círculo verde.</p><div class="job-list" id="job-list"></div><div class="note">ATRACOS: entra en un banco ($ en el mapa), acércate a la caja fuerte y mantén E durante 8 segundos. Sal y escapa para cobrar.</div></div></section>',
     '<section class="screen hidden" id="city"><div class="panel"><button class="close" id="city-close" aria-label="Cerrar">×</button><div class="panel-kicker">Guía de bolsillo</div><h1 style="font-size:37px;margin-top:12px">Dos islas,<br><span>una bahía</span></h1><p>Las casas tienen un tejado amarillo en el mapa. Los locales se señalan en verde, los bancos con $ y Robin con R. Pulsa E en las puertas; mantén F para robar un coche.</p><canvas id="city-map" width="720" height="432" aria-label="Mapa de las dos islas"></canvas><div class="place"><i>☼</i><div><b>Centro de Palma</b><small>El cine Astor tiene una casa con porche en la misma manzana.</small></div></div><div class="place"><i>♫</i><div><b>Distrito Neón</b><small>Arcades, terrazas y hoteles.</small></div></div><div class="place"><i>⚓</i><div><b>Marina de Palma</b><small>Barcos, playa y paseo al mar.</small></div></div><div class="place"><i>◈</i><div><b>Isla del Viento</b><small>Al este, cruzando el Puente Brisa.</small></div></div><div class="note">V · GRÁFICOS RETRO / NÍTIDOS &nbsp;·&nbsp; T · RADIO LOCAL</div></div></section>',
+    '<section class="screen hidden" id="shop"><div class="panel"><button class="close" id="shop-close" aria-label="Cerrar armería">×</button><div class="panel-kicker">Costa Palma · armería</div><h1 style="font-size:37px">Elige tu <span>arma</span></h1><p id="shop-balance"></p><div class="job-list" id="shop-list"></div><div class="note">CLIC O J: DISPARAR · R: RECARGAR · 1 / 2: CAMBIAR ARMA. Las compras usan únicamente el dinero del juego.</div></div></section>',
     '<div id="load-error">No se pudo cargar el motor 3D. Comprueba que three.min.js está en la misma carpeta que index.html.</div>'
   ].join("");
 
@@ -64,6 +66,8 @@
     pause: document.getElementById("pause-screen"),
     jobs: document.getElementById("jobs"),
     city: document.getElementById("city"),
+    shop: document.getElementById("shop"),
+    shopList: document.getElementById("shop-list"),
     free: document.getElementById("free"),
     jobsButton: document.getElementById("jobs-button"),
     cityButton: document.getElementById("city-button"),
@@ -665,7 +669,31 @@
     changed:function(){setMissionUI();updateHud();},
     award:function(amount,job){cash+=amount;if(job)completed++;saveProgress();},
     vehiclesChanged:function(){crowd.setCars(parkedCars.concat(traffic.map(function(item){return item.car;})));},
-    openJobs:function(){openPanel(ui.jobs);}
+    openJobs:function(){openPanel(ui.jobs);},
+    onAlarm:function(level){if(combat)combat.alarm(level);},
+    pursued:function(){return combat&&combat.seen();}
+  });
+  var combatObstacles=buildingColliders.map(function(b){
+    return {x:b.x,z:b.z,hw:Math.max(.5,b.halfW-1.1),hd:Math.max(.5,b.halfD-1.1),h:b.height};
+  });
+  var combat=window.CostaCombat.create({
+    world:world,
+    state:function(){return {running:running,room:inside,door:enteredDoor,inCar:inCar,
+      actor:(inCar?player:avatar).position,keys:keys};},
+    obstacles:function(room){return room?room.blocks:combatObstacles;},
+    canMove:function(room,x,z){return room?window.CostaInteriors.canWalk(room,x,z):onLand(x,z)&&!hitsBuilding(x,z,.12);},
+    streetExit:findStreetExit,
+    aim:function(){return {origin:camera.position.clone(),direction:camera.getWorldDirection(new THREE.Vector3())};},
+    spend:function(amount){if(cash<amount)return false;cash-=amount;saveProgress();return true;},
+    toast:showToast,reportCrime:crime.report,heat:function(){return crime.status().heat;},
+    onDefeat:function(){
+      if(inside)world.add(avatar);
+      inside=null;enteredDoor=null;inCar=false;velocity=0;steer=0;avatar.visible=true;
+      avatar.position.set(6.10,.18,47.02);avatar.rotation.set(0,.14,0);
+      footHeight=.18;jumpVelocity=0;footVelocity.set(0,0,0);footSpeed=0;footYaw=.14;
+      keys.clear();cash=Math.max(0,cash-150);saveProgress();crime.clear();
+      document.body.classList.remove("indoors","driving");cameraInitialized=false;
+    }
   });
   var robinPerson=window.CostaPeople.create(6);
   robinPerson.name="Robin";robinPerson.position.set(crime.robin.x,.18,crime.robin.z);
@@ -1102,6 +1130,8 @@
       c.fillStyle="#ffca72";c.beginPath();c.arc(ox+inside.vault.x*scale,oz+inside.vault.z*scale,4,0,Math.PI*2);c.fill();
     }
     mapArrow(c,ox+avatar.position.x*scale,oz+avatar.position.z*scale,avatar.rotation.y);
+    c.fillStyle="#ed756e";
+    combat.officers.forEach(function(o){if(o.health>0&&o.room===inside){c.beginPath();c.arc(ox+o.mesh.position.x*scale,oz+o.mesh.position.z*scale,2.7,0,Math.PI*2);c.fill();}});
   }
   function paintMap(canvas,w,h,dpr,nearby) {
     var c=canvas.getContext("2d"),actor=inCar?player:avatar;
@@ -1168,6 +1198,8 @@
       c.fillStyle="#80e9cb";c.fillRect(p.x-1.7,p.y-1.7,3.4,3.4);
     });
     var me=point(roadPosition.x,roadPosition.z);
+    combat.officers.forEach(function(o){if(o.health>0&&!o.room){var p=point(o.mesh.position.x,o.mesh.position.z);
+      c.fillStyle="#ed756e";c.beginPath();c.arc(p.x,p.y,2.8,0,Math.PI*2);c.fill();}});
     mapArrow(c,me.x,me.y,actor.rotation.y+(inside?enteredDoor.yaw:0));
   }
   function updateHud() {
@@ -1191,6 +1223,16 @@
     var alert=crime.status();
     document.getElementById("wanted").textContent=(alert.heat?"★".repeat(alert.heat)+" · ":"")+alert.text+(alert.loot?" · BOTÍN "+alert.loot+" $":"");
     document.getElementById("wanted").classList.toggle("alerted",!!alert.heat);
+    var fight=combat.status();
+    document.getElementById("health-value").textContent=fight.health;
+    document.getElementById("health-fill").style.width=fight.health+"%";
+    document.getElementById("weapon-label").textContent=fight.weapon;
+    document.getElementById("ammo-value").textContent=fight.selected<0?"B para comprar":fight.reloading?"Recargando…":fight.ammo+" / "+fight.reserve;
+    document.body.classList.toggle("taking-damage",fight.damage);
+    document.body.classList.toggle("hit-target",fight.hit);
+    document.body.classList.toggle("armed",running&&!inCar&&fight.selected>=0&&!fight.defeated);
+    document.getElementById("defeat-message").hidden=!fight.defeated;
+    if(fight.defeated)document.getElementById("defeat-message").textContent="HAS CAÍDO · recuperándote en "+fight.recovery+" s";
     var actor=inCar?player:avatar;
     document.getElementById("district-name").textContent=inside?enteredDoor.label:actor.position.x>320?"ISLA DEL VIENTO":actor.position.x>222?"PUENTE BRISA":actor.position.x>95?"MARINA PALMA":actor.position.z< -75?"DISTRITO NEÓN":"CENTRO DE PALMA";
     var mission=crime.objective();
@@ -1244,6 +1286,7 @@
   function hidePanels(){
     ui.start.classList.add("hidden");ui.pause.classList.add("hidden");
     ui.jobs.classList.add("hidden");ui.city.classList.add("hidden");
+    ui.shop.classList.add("hidden");
   }
   function resumeGame(){
     if(!ui.start.classList.contains("hidden")){
@@ -1256,12 +1299,14 @@
   function pauseGame(){
     if(!ui.start.classList.contains("hidden"))return;
     running=false;keys.clear();footVelocity.set(0,0,0);footSpeed=0;
+    combat.setTrigger(false);ui.shop.classList.add("hidden");
     ui.jobs.classList.add("hidden");ui.city.classList.add("hidden");ui.pause.classList.remove("hidden");
     releaseMouseLock();
   }
   function openPanel(panel){
     if(!ui.start.classList.contains("hidden"))return;
     running=false;keys.clear();footVelocity.set(0,0,0);footSpeed=0;
+    combat.setTrigger(false);ui.shop.classList.add("hidden");
     ui.pause.classList.add("hidden");ui.jobs.classList.add("hidden");ui.city.classList.add("hidden");
     panel.classList.remove("hidden");releaseMouseLock();
   }
@@ -1270,6 +1315,26 @@
   }
   function startFree(){
     freeMode(true);resumeGame();
+  }
+  function openShop(){
+    if(!ui.start.classList.contains("hidden")||combat.status().defeated)return;
+    buildShop();openPanel(ui.shop);
+  }
+  function buildShop(){
+    ui.shopList.replaceChildren();
+    document.getElementById("shop-balance").textContent="Tu dinero: "+cash.toLocaleString("es-ES")+" $ · moneda del juego";
+    combat.weapons.forEach(function(w,index){
+      var owned=!!combat.inventory[index],row=document.createElement("div"),content=document.createElement("div");
+      row.className="job";
+      var name=document.createElement("strong"),copy=document.createElement("small"),button=document.createElement("button");
+      name.textContent=w.name+(owned?" · Tuya":"");
+      copy.textContent=owned?"Paquete de "+w.pack+" balas":"Incluye cargador y "+w.pack+" balas de reserva";
+      button.textContent=owned?"Munición · "+w.ammoPrice+" $":"Comprar · "+w.price+" $";
+      button.addEventListener("click",function(){combat.buy(index,owned);buildShop();updateHud();});
+      content.append(name,copy);row.append(content,button);ui.shopList.appendChild(row);
+      if(owned){var equip=document.createElement("button");equip.textContent="Equipar";
+        equip.addEventListener("click",function(){combat.select(index);closeScreens();});row.appendChild(equip);}
+    });
   }
   document.addEventListener("pointerlockchange",function(){
     var wasLocked=mouseLocked;
@@ -1298,6 +1363,8 @@
     }
   });
   gameCanvas.addEventListener("click",function(){if(running&&!hasMouseLock())requestMouseLock();});
+  gameCanvas.addEventListener("mousedown",function(event){if(event.button===0&&running&&(hasMouseLock()||mouseFallback))combat.setTrigger(true);});
+  window.addEventListener("mouseup",function(){combat.setTrigger(false);});
   ui.mouseCapture.addEventListener("click",requestMouseLock);
   ui.sensitivity.value=mouseSensitivity;
   ui.sensitivityValue.textContent=mouseSensitivity.toFixed(1)+"×";
@@ -1316,6 +1383,8 @@
   ui.cityButton.addEventListener("click",function(){openPanel(ui.city);});
   document.getElementById("jobs-close").addEventListener("click",closeScreens);
   document.getElementById("city-close").addEventListener("click",closeScreens);
+  document.getElementById("shop-close").addEventListener("click",closeScreens);
+  document.getElementById("shop-button").addEventListener("click",openShop);
   window.addEventListener("keydown",function(event){
     var key=event.key.toLowerCase();
     if(key==="escape"){
@@ -1334,9 +1403,13 @@
       }
       return;
     }
-    if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"," ","f","enter","tab","m","p","q","e"].includes(key))event.preventDefault();
+    if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"," ","f","enter","tab","m","p","q","e","j","b","r","1","2"].includes(key))event.preventDefault();
     if(event.repeat)return;
+    if(combat.status().defeated)return;
     keys.add(key);
+    if(key==="b"){openShop();return;}
+    if(key==="r"){combat.reload();return;}
+    if(key==="1"||key==="2"){combat.select(Number(key)-1);return;}
     if(key==="e"&&(crime.interact()||useDoor()))return;
     if(key==="m"){openPanel(ui.jobs);return;}
     if(key==="tab"||key==="p"){openPanel(ui.city);return;}
@@ -1370,13 +1443,13 @@
     previous = now;
     var worldActive=running||!ui.start.classList.contains("hidden");
     if(worldActive)elapsed+=dt;
-    if (running) { if(inCar)drive(dt);else walk(dt); }
+    if (running&&!combat.status().defeated) { if(inCar)drive(dt);else walk(dt); }
     else if(!ui.start.classList.contains("hidden")&&(avatar.userData.soldierRig||avatar.userData.heroRig)){
       var idleAnimator=avatar.userData.soldierRig?window.CostaSoldier:window.CostaCharacter;
       idleAnimator.animate(avatar,{dt:dt,speed:0,elapsed:elapsed,airborne:false,headYaw:0,pitch:0,height:0});
     }
     if(inCar&&avatar.userData.soldierRig)window.CostaSoldier.sit(avatar,player,steer);
-    if(running)crime.update(dt);
+    if(running&&!combat.status().defeated)crime.update(dt);
     if(worldActive&&!inside){
       moveTraffic(dt);
       if(crowd.update(dt,elapsed,(inCar?player:avatar).position,inCar?player:null))velocity*=.89;
@@ -1389,6 +1462,8 @@
     }
     if (world.children[0]) world.children[0].position.y = -.62 + Math.sin(elapsed * .7) * .05;
     moveCamera(dt);
+    if(running)combat.update(dt);
+    combat.renderWeapon();
     updateEnvironment(dt);
     renderer.render(inside?inside.scene:scene,camera);
     mapTick+=dt;hudTick+=dt;

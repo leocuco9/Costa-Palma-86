@@ -34,6 +34,11 @@
     function alarm(level,where){
       heat=Math.max(heat,level);escapeTime=heat===3?30:heat===2?22:14;
       origin={x:where.x,z:where.z};
+      if(hooks.onAlarm)hooks.onAlarm(heat,origin);
+    }
+    function clear(){
+      active=null;action=null;heat=0;escapeTime=0;origin=null;loot=0;bankJob=null;
+      hooks.mode(false);hooks.changed();
     }
     function target(){
       if(bankJob)return {x:bankJob.x,z:bankJob.z,label:loot?"Sal del banco y escapa con el botín":"Entra al banco y busca la caja fuerte"};
@@ -141,7 +146,7 @@
     function update(dt){
       var state=hooks.state();if(!state.running)return;
       updateAction(dt,state);
-      if(heat&&origin&&!state.inside&&distance(state.actor,origin)>85){
+      if(heat&&origin&&!state.inside&&distance(state.actor,origin)>85&&!(hooks.pursued&&hooks.pursued())){
         escapeTime=Math.max(0,escapeTime-dt);
         if(escapeTime===0){
           heat=0;
@@ -187,12 +192,12 @@
     }
     function status(){
       if(!heat)return {heat:0,text:"SIN ALERTA",loot:loot};
-      var state=hooks.state(),away=!state.inside&&distance(state.actor,origin)>85;
-      return {heat:heat,text:away?"HUYENDO · "+Math.ceil(escapeTime)+" s":"ALÉJATE A MÁS DE 85 m",loot:loot};
+      var state=hooks.state(),seen=hooks.pursued&&hooks.pursued(),away=!state.inside&&distance(state.actor,origin)>85;
+      return {heat:heat,text:seen?"LA POLICÍA TE VE":away?"HUYENDO · "+Math.ceil(escapeTime)+" s":"ALÉJATE A MÁS DE 85 m",loot:loot};
     }
     contracts.forEach(function(job){job.car.userData.contractHome={position:job.car.position.clone(),yaw:job.car.rotation.y};});
     return {contracts:contracts,robin:robin,garage:garage,start:start,cancel:cancel,nearest:nearest,steal:steal,interact:interact,
-      update:update,objective:objective,prompt:prompt,status:status,bankRemaining:bankRemaining,
+      update:update,objective:objective,prompt:prompt,status:status,bankRemaining:bankRemaining,report:alarm,clear:clear,
       get action(){return action;},get active(){return active;},get bankJob(){return bankJob;},get stats(){return {stolen:stolen,robbed:robbed};}};
   }
   window.CostaCrime={create:create};

@@ -34,6 +34,11 @@ body.indoors .car-key,body.indoors #car-hint,body.driving .door-key{display:none
 #city-map{display:block;width:100%;height:auto;aspect-ratio:5/3;margin:10px 0 16px;border:1px solid #e8dbb447;border-radius:5px;background:#226779}
 .wanted{max-width:290px;padding:8px 11px;border:1px solid #78ebc43d;border-radius:5px;background:#102e3ee6;color:#78ebc4;font:700 10px/1.35 ui-monospace,Consolas,monospace;text-align:right}
 .wanted.alerted{color:#ffd090;border-color:#ff977e88;background:#452b35eb}
+.combat-hud{position:absolute;left:28px;bottom:85px;width:255px;padding:12px 14px;border:1px solid #e8dbb447;border-radius:5px;background:#102e3ee6;color:#fff0d6;font:700 12px/1.5 system-ui,sans-serif}
+.combat-hud b{float:right}.combat-hud small{display:block;color:#a8c9bc;font-size:10px;margin-top:5px}.health-track{height:5px;background:#713d49;margin:5px 0 9px}.health-track span{display:block;width:100%;height:100%;background:#78ebc4;transition:width .12s}#ammo-value{color:#ffd091;font:700 15px/1.6 ui-monospace,monospace}
+#crosshair{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff8df;text-shadow:0 1px 3px #102e3e;font:400 29px/1 monospace}.armed #crosshair{display:block}.hit-target #crosshair{color:#ff866b;transform:translate(-50%,-50%) rotate(45deg)}
+#damage-overlay{position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 100px 22px #bf354b99;transition:opacity .1s}.taking-damage #damage-overlay{opacity:1}#defeat-message{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);padding:22px;background:#502a36ef;border:1px solid #ff977e;border-radius:8px;color:#ffe9cf;text-align:center;font:800 21px/1.5 system-ui,sans-serif}
+@media(max-width:700px){.combat-hud{left:14px;bottom:90px;width:215px;padding:8px 10px;font-size:11px}.combat-hud small{font-size:9px}#hud .nav button{padding:7px 8px}#defeat-message{width:85vw;font-size:16px}}
 #door-prompt.acting{background:linear-gradient(90deg,#4c7366 var(--action-progress),#16323cee var(--action-progress))}
 #hud .mission-bottom{align-items:flex-start}
 #objective{line-height:1.45}
