@@ -194,6 +194,7 @@
       j["arm"+side].rotation.set(.73,0,side*.11);j["elbow"+side].rotation.x=.86;
     }
     car.userData.body.add(actor);
+    car.userData.driver=actor;
   }
 
   function localX(dx,dz,c,s){return dx*c-dz*s;}

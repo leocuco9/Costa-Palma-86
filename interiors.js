@@ -6,9 +6,9 @@
   const brass=paint(0xba9763,true),steel=paint(0x758785,true),leaf=paint(0x52775a);
   const lamp=new T.MeshBasicMaterial({color:0xffe6ac});
   const cache=new Map(),prints=new Map(),floors=new Map();
-  const themes=["hotel","cinema","arcade","radio","diner","hotel","garage","market","records","cafe","marina","hotel"];
+  const themes=["hotel","cinema","arcade","radio","diner","hotel","garage","market","records","cafe","marina","hotel",null,null,"bank","bank"];
   const accentColors={home:0x538781,hotel:0x5d897d,cinema:0xa04d58,arcade:0x6a627e,radio:0x5d8091,
-    diner:0xbd7567,garage:0x668686,market:0x78966b,records:0x827089,cafe:0x81a99b,marina:0x589399};
+    diner:0xbd7567,garage:0x668686,market:0x78966b,records:0x827089,cafe:0x81a99b,marina:0x589399,bank:0x4b7677};
   function imageMat(w,h,draw,glow=false){
     const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
     draw(canvas.getContext("2d"),w,h);
@@ -101,6 +101,7 @@
     const home=door.home,type=home?"home":themes[door.brand];
     const W=home?5.35:type==="cinema"?7.2:6.25,D=home?5.8:type==="cinema"?8:6.8,H=home?3.3:4.08;
     const accent=paint(home&&door.variant===1?0x9c756b:accentColors[type]),scene=new T.Scene(),g=new T.Group(),blocks=[],guests=[];
+    let vault=null;
     scene.background=new T.Color(0x817767);scene.add(g);g.position.y=.17;
     const warm=type==="cinema"||type==="arcade"||type==="radio";
     const wall=paint(warm?0x9a8380:0xe6d6ba),mainWall=warm?accent:wall;
@@ -163,7 +164,22 @@
       box(g,brass,0,H-.075,z,home?.61:2.1,.09,home?.61:.51);
       box(g,lamp,0,H-.134,z,home?.51:1.95,.055,home?.51:.43);
     }
-    if(home){
+    if(type==="bank"){
+      picture(g,0,2.77,-D+.045,3.8,1.05,door.label,"CAJA Y DEPÓSITOS","coast");
+      for(const side of [-1,1]){
+        desk(side*3.55,.1,3.6,.91);guest(side*3.55,-1.03,4);
+        solid(steel,side*(W-.55),1.25,-D+1.32,.68,2.5,1.83);
+        for(let row=0;row<5;row++)box(g,brass,side*(W-.55),.35+row*.43,-D+2.25,.5,.32,.045);
+      }
+      solid(steel,0,1.30,-D+1.02,2.6,2.6,1.48);
+      box(g,dark,0,1.30,-D+1.79,2.2,2.24,.095);
+      const handle=cylinder(g,brass,0,1.36,-D+1.89,.34,.34,.09,24);handle.rotation.x=Math.PI/2;
+      for(const side of [-1,1])box(g,brass,side*.88,1.30,-D+1.88,.12,1.85,.13);
+      vault={x:0,z:-D+2.85};
+      const marker=mesh(g,new T.TorusGeometry(1.02,.08,6,40),new T.MeshBasicMaterial({color:0xffca72}),vault.x,.035,vault.z);
+      marker.rotation.x=Math.PI/2;
+      plant(g,-W+.75,D-.84);plant(g,W-.75,D-.84);
+    }else if(home){
       // Two openings in the dividing wall lead to the bedroom and the kitchen.
       const divZ=-1.05;
       for(const [x,w] of [[-W+.61,1.22],[0,2.95],[W-.55,1.10]]){
@@ -260,10 +276,10 @@
     scene.add(new T.HemisphereLight(0xffebcc,0xa0a4a2,warm?1.44:1.81));
     const key=new T.DirectionalLight(0xffe1ad,1.5);key.position.set(-4,7,3);scene.add(key);
     const practical=new T.PointLight(warm?0xffbe95:0xffdfb2,22,17,1.5);practical.position.set(1,H-.45,-2);scene.add(practical);
-    return {scene,W,D,H,blocks,guests};
+    return {scene,W,D,H,blocks,guests,vault};
   }
   function obtain(door) {
-    const key=door.home?"home"+door.variant:themes[door.brand];
+    const key=door.home?"home"+door.variant:door.bank?"bank"+door.brand:themes[door.brand];
     if(!cache.has(key))cache.set(key,createRoom(door));
     return cache.get(key);
   }

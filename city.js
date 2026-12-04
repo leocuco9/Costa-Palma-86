@@ -149,7 +149,7 @@
     ["BAHÍA DISCOS","VINILOS • CINTAS","#3a4565","#ffabbd"],["CAFFÈ LUNA","HELADOS ARTESANOS","#457a6c","#fff2c9"],
     ["MAREA","CLUB NÁUTICO","#31576c","#e4dcb3"],["ATLÁNTICO","PENSIONES","#674d60","#efcb96"],
     ["LÍNEA 06","PALMA • MARINA","#264d5b","#eac68c"],["PLAYA AZUL","SOCORRISMO","#297c80","#fff0d3"],
-    ["VUELTA AL SOL","FESTIVAL DE VERANO","#67426a","#ffcb7d"],["BRISA","GASOLINA Y SERVICIO","#b55144","#ffe6b4"]
+    ["BANCO PALMA","CAJA Y DEPÓSITOS","#315b62","#ffdf95"],["BANCO DEL VIENTO","CAJA Y DEPÓSITOS","#3a526f","#ffdf95"]
   ];
   function signAtlas() {
     const el=canvas(2048,1024),c=el.getContext("2d");
@@ -322,7 +322,7 @@
   }
   function building(world,o) {
     const {x,z,width,depth,height:h,kind,color,brand}=o;
-    const east=x>300,residential=!!o.home||(east&&h<19);
+    const east=x>300,bank=brand===14||brand===15,residential=!bank&&(!!o.home||(east&&h<19));
     const xRoads=east?[350,425,500]:[-210,-150,-75,0,75,150,210];
     const yaw=o.yaw===undefined?pickFront(x,z,xRoads,[-210,-150,-75,0,75,150,210]):o.yaw;
     const sideways=Math.abs(Math.sin(yaw))>.7,w=sideways?depth:width,d=sideways?width:depth;
@@ -373,7 +373,7 @@
     const doorX=residential?0:shopBays(w).doorX,front=d/2+.23,sin=Math.sin(yaw),cos=Math.cos(yaw);
     const number=Math.abs(Math.round(x*1.35+z*.73)),variant=number%2;
     return {x:x+cos*doorX+sin*front,z:z-sin*doorX+cos*front,yaw,sin,cos,
-      home:residential,brand,variant,label:residential?["Casa Jacaranda","Casa Brisa","Casa Azahar"][number%3]+" · "+(number%190+1):businesses[brand][0]};
+      home:residential,bank,brand,variant,label:residential?["Casa Jacaranda","Casa Brisa","Casa Azahar"][number%3]+" · "+(number%190+1):businesses[brand][0]};
   }
   function placard(name,bg="#25515a",fg="#efe5c9") {
     const key=name+bg;
@@ -443,7 +443,7 @@
     box(g,green,0,2.93,0,6.02,.16,2.37);
     placardFace(g,"LÍNEA 06 · MARINA",0,2.78,1.15,4.17,.30);
     bench(g,-.7,-.12);
-    sign(g,14,2.11,1.50,-.76,1.05,1.74);
+    sign(g,12,2.11,1.50,-.76,1.05,1.74);
     cylinder(g,steel,3.45,1.61,.39,.054,.07,3.2);
     placardFace(g,"BUS",3.45,3.09,.45,.69,.42,"#a34f45");
     box(g,ivory,3.45,1.83,.45,.42,.65,.09);

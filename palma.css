@@ -32,5 +32,11 @@ body:not(.on-mission) #hud .mission{display:none}
 body.indoors .car-key,body.indoors #car-hint,body.driving .door-key{display:none}
 #city .panel{width:min(590px,100%)}
 #city-map{display:block;width:100%;height:auto;aspect-ratio:5/3;margin:10px 0 16px;border:1px solid #e8dbb447;border-radius:5px;background:#226779}
+.wanted{max-width:290px;padding:8px 11px;border:1px solid #78ebc43d;border-radius:5px;background:#102e3ee6;color:#78ebc4;font:700 10px/1.35 ui-monospace,Consolas,monospace;text-align:right}
+.wanted.alerted{color:#ffd090;border-color:#ff977e88;background:#452b35eb}
+#door-prompt.acting{background:linear-gradient(90deg,#4c7366 var(--action-progress),#16323cee var(--action-progress))}
+#hud .mission-bottom{align-items:flex-start}
+#objective{line-height:1.45}
+@media(max-width:700px){.wanted{max-width:175px;font-size:8px}#door-prompt{white-space:normal;width:max-content;font-size:11px}}
 @media(max-height:520px){#start.screen{padding:16px 25px}#start h1{font-size:48px;margin:6px 0 12px}#start .panel p{display:none}#start .mode-card{min-height:35px;padding:8px 13px}#start .note{margin-top:7px}}
 @media(max-width:600px){#start.screen{padding:22px;background:linear-gradient(0deg,#0e2736d9,#132d3740 72%,transparent)}#start .panel{width:auto}#start h1{font-size:54px}#start .panel p{max-width:270px;font-size:13px}#start .mode-grid{max-width:240px}#hud .mouse-status{bottom:59px}}

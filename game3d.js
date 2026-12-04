@@ -28,17 +28,17 @@
       '<div class="brand"><div class="badge">☼</div><div><div class="brand-name">COSTA PALMA <b>86</b></div><div class="brand-sub">CIUDAD ABIERTA · VERANO PERMANENTE</div></div></div>',
       '<nav class="nav"><button id="free" class="active">Paseo</button><button id="jobs-button">Encargos</button><button id="city-button">La ciudad</button></nav>',
       '<section class="mission"><div class="eyebrow" id="mission-kicker">A tu aire</div><div class="mission-title" id="mission-title">El volante es tuyo</div><div class="mission-copy" id="mission-copy">Recorre la ciudad a tu ritmo, visita el paseo y encuentra las luces de la costa.</div><div class="mission-bottom"><span id="objective">Sin prisa, sin destino</span><span class="tag" id="mission-tag">MODO LIBRE</span></div></section>',
-      '<div class="right"><div class="mapbox"><div class="maphead"><span id="district-name">COSTA PALMA</span><b>N</b></div><canvas id="map"></canvas></div><div class="weather" id="clock-display">☀ &nbsp;18:00 · BRISA DEL SUR</div></div>',
-      '<div class="stats"><div class="stat"><div class="stat-label">PROPINA</div><div class="stat-value money" id="money">$ 0</div></div><div class="stat"><div class="stat-label" id="movement-mode">A PIE</div><div class="stat-value"><span id="speed">0</span> <small>km/h</small></div></div></div>',
-      '<div class="controls"><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><span id="move-hint">moverse</span><span class="slash"></span><kbd class="car-key">F</kbd><span id="car-hint">coche</span><kbd class="door-key">E</kbd><span class="door-key">puerta</span><span class="slash long"></span><kbd>ESPACIO</kbd><span class="long" id="space-hint">saltar</span><kbd>C</kbd><span class="long">cámara</span><kbd>M</kbd><span class="long">misiones</span></div>',
+      '<div class="right"><div class="mapbox"><div class="maphead"><span id="district-name">COSTA PALMA</span><b>N</b></div><canvas id="map"></canvas></div><div class="weather" id="clock-display">☀ &nbsp;18:00 · BRISA DEL SUR</div><div class="wanted" id="wanted" role="status">SIN ALERTA</div></div>',
+      '<div class="stats"><div class="stat"><div class="stat-label">DINERO</div><div class="stat-value money" id="money">$ 0</div></div><div class="stat"><div class="stat-label" id="movement-mode">A PIE</div><div class="stat-value"><span id="speed">0</span> <small>km/h</small></div></div></div>',
+      '<div class="controls"><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><span id="move-hint">moverse</span><span class="slash"></span><kbd class="car-key">F</kbd><span id="car-hint">coche</span><kbd class="door-key">E</kbd><span class="door-key">interactuar</span><span class="slash long"></span><kbd>ESPACIO</kbd><span class="long" id="space-hint">saltar</span><kbd>C</kbd><span class="long">cámara</span><kbd>M</kbd><span class="long">misiones</span></div>',
       '<div id="door-prompt" role="status" hidden><kbd>E</kbd><span id="door-caption"></span></div>',
       '<div class="mouse-status hidden" id="mouse-status"><span id="mouse-message">Ratón bloqueado · ESC menú</span><button class="hidden" id="mouse-capture">Bloquear ratón</button></div>',
       '<div id="toast"></div>',
     '</div>',
-    '<section class="screen" id="start"><div class="panel"><div class="panel-kicker">Costa del Sol · 1986</div><h1>Costa<br><span>Palma 86</span></h1><p>Del cine Astor al paseo marítimo. Explora las dos islas a pie o al volante.</p><div class="mode-grid"><button class="mode-card" id="start-free"><strong>Modo libre</strong></button><button class="mode-card" id="start-job"><strong>Primer encargo</strong></button></div><div class="note">Enter para jugar · E en las puertas · Esc para pausar</div></div></section>',
-    '<section class="screen hidden" id="pause-screen"><div class="panel"><div class="panel-kicker">Costa Palma 86 · descanso</div><h1 style="font-size:42px">En <span>pausa</span></h1><p>El ratón está libre. Al continuar volverá a controlar la cámara en todas las direcciones.</p><button class="pause-primary" id="resume-game">Continuar y capturar ratón</button><div class="pause-actions"><button id="pause-jobs">Encargos de la costa</button><button id="pause-city">Mapa de la ciudad</button></div><label class="sensitivity" for="look-sensitivity"><span>Sensibilidad del ratón</span><output id="sensitivity-value">1.0×</output><input id="look-sensitivity" type="range" min="0.5" max="2" step="0.1" value="1"></label><div class="pause-note"><span><kbd>ENTER</kbd> continuar</span><span><kbd>V</kbd> gráficos</span><span><kbd>T</kbd> radio</span><span><kbd>C</kbd> cámara</span></div></div></section>',
-    '<section class="screen hidden" id="jobs"><div class="panel"><button class="close" id="jobs-close" aria-label="Cerrar">×</button><div class="panel-kicker">Trabajo tranquilo · buenas vistas</div><h1 style="font-size:37px;margin-top:12px">Encargos de<br><span>la costa</span></h1><p>La ciudad se mueve con pequeñas ayudas. Elige una ruta cuando te apetezca.</p><div class="job-list" id="job-list"></div><div class="note">PUEDES VOLVER AL MODO LIBRE EN CUALQUIER MOMENTO.</div></div></section>',
-    '<section class="screen hidden" id="city"><div class="panel"><button class="close" id="city-close" aria-label="Cerrar">×</button><div class="panel-kicker">Guía de bolsillo</div><h1 style="font-size:37px;margin-top:12px">Dos islas,<br><span>una bahía</span></h1><p>Las casas tienen un tejado amarillo en el mapa. Los locales se señalan con un cuadrado verde claro. Pulsa E junto a su puerta.</p><canvas id="city-map" width="720" height="432" aria-label="Mapa de las dos islas"></canvas><div class="place"><i>☼</i><div><b>Centro de Palma</b><small>El cine Astor tiene una casa con porche en la misma manzana.</small></div></div><div class="place"><i>♫</i><div><b>Distrito Neón</b><small>Arcades, terrazas y hoteles.</small></div></div><div class="place"><i>⚓</i><div><b>Marina de Palma</b><small>Barcos, playa y paseo al mar.</small></div></div><div class="place"><i>◈</i><div><b>Isla del Viento</b><small>Al este, cruzando el Puente Brisa.</small></div></div><div class="note">V · GRÁFICOS RETRO / NÍTIDOS &nbsp;·&nbsp; T · RADIO LOCAL</div></div></section>',
+    '<section class="screen" id="start"><div class="panel"><div class="panel-kicker">Costa del Sol · 1986</div><h1>Costa<br><span>Palma 86</span></h1><p>Del cine Astor al paseo marítimo. Roba los coches que pide Robin o atraca los bancos de las dos islas.</p><div class="mode-grid"><button class="mode-card" id="start-free"><strong>Modo libre</strong></button><button class="mode-card" id="start-job"><strong>Robar para Robin</strong></button></div><div class="note">Enter para jugar · E en las puertas · Esc para pausar</div></div></section>',
+    '<section class="screen hidden" id="pause-screen"><div class="panel"><div class="panel-kicker">Costa Palma 86 · descanso</div><h1 style="font-size:42px">En <span>pausa</span></h1><p>El ratón está libre. Al continuar volverá a controlar la cámara en todas las direcciones.</p><button class="pause-primary" id="resume-game">Continuar y capturar ratón</button><div class="pause-actions"><button id="pause-jobs">Encargos de Robin</button><button id="pause-city">Mapa de la ciudad</button></div><label class="sensitivity" for="look-sensitivity"><span>Sensibilidad del ratón</span><output id="sensitivity-value">1.0×</output><input id="look-sensitivity" type="range" min="0.5" max="2" step="0.1" value="1"></label><div class="pause-note"><span><kbd>ENTER</kbd> continuar</span><span><kbd>V</kbd> gráficos</span><span><kbd>T</kbd> radio</span><span><kbd>C</kbd> cámara</span></div></div></section>',
+    '<section class="screen hidden" id="jobs"><div class="panel"><button class="close" id="jobs-close" aria-label="Cerrar">×</button><div class="panel-kicker">Coches concretos · dinero rápido</div><h1 style="font-size:37px;margin-top:12px">Los encargos de<br><span>Robin</span></h1><p>Robin paga por el modelo y color exactos. Mantén F junto al coche, pierde la alerta y aparca en su círculo verde.</p><div class="job-list" id="job-list"></div><div class="note">ATRACOS: entra en un banco ($ en el mapa), acércate a la caja fuerte y mantén E durante 8 segundos. Sal y escapa para cobrar.</div></div></section>',
+    '<section class="screen hidden" id="city"><div class="panel"><button class="close" id="city-close" aria-label="Cerrar">×</button><div class="panel-kicker">Guía de bolsillo</div><h1 style="font-size:37px;margin-top:12px">Dos islas,<br><span>una bahía</span></h1><p>Las casas tienen un tejado amarillo en el mapa. Los locales se señalan en verde, los bancos con $ y Robin con R. Pulsa E en las puertas; mantén F para robar un coche.</p><canvas id="city-map" width="720" height="432" aria-label="Mapa de las dos islas"></canvas><div class="place"><i>☼</i><div><b>Centro de Palma</b><small>El cine Astor tiene una casa con porche en la misma manzana.</small></div></div><div class="place"><i>♫</i><div><b>Distrito Neón</b><small>Arcades, terrazas y hoteles.</small></div></div><div class="place"><i>⚓</i><div><b>Marina de Palma</b><small>Barcos, playa y paseo al mar.</small></div></div><div class="place"><i>◈</i><div><b>Isla del Viento</b><small>Al este, cruzando el Puente Brisa.</small></div></div><div class="note">V · GRÁFICOS RETRO / NÍTIDOS &nbsp;·&nbsp; T · RADIO LOCAL</div></div></section>',
     '<div id="load-error">No se pudo cargar el motor 3D. Comprueba que three.min.js está en la misma carpeta que index.html.</div>'
   ].join("");
 
@@ -384,6 +384,7 @@
           if(xi===1&&zi===2&&n===1){brand=2;yaw=Math.PI/2;height=10.4;color=0x9ca5c3;kind=1;}
           if(xi===3&&zi===3&&n===0){brand=1;yaw=-Math.PI/2;height=14.5;color=0xf1c4a0;kind=0;}
           if(xi===3&&zi===2&&n===0){brand=3;yaw=-Math.PI/2;height=16;color=0x9fcabd;kind=1;}
+          if(xi===3&&zi===1&&n===0){brand=14;yaw=-Math.PI/2;height=12;color=0xc6d3bb;kind=0;}
           var home=(xi===3&&zi===3&&n===1)||((xi===0||xi===5)&&zi%3===0&&n===1);
           if(home)height=6.9;
           addBuilding(x,z,width,depth,height,color,kind,brand,yaw,home);
@@ -472,7 +473,7 @@
       if(width<9)continue;
       var h= i===1&&j===4?31+rand()*15:5.5+rand()*12;
       if(h>=19)world.add(box(a[1]-a[0],.17,b[1]-b[0],materials.curb,cx,.071,cz));
-      addBuilding(cx,cz,width,depth,h,palette[(i*3+j)%palette.length],(i+j)%4);
+      addBuilding(cx,cz,width,depth,h,palette[(i*3+j)%palette.length],(i+j)%4,i===1&&j===2?15:undefined);
     }
     for(z=-195;z<=195;z+=19){
       addPalm(535,z,.9);if(Math.abs(z)>18)addPalm(315,z,.83);
@@ -650,19 +651,34 @@
   beacon.visible = false;
   world.add(beacon);
 
-  var missions = [
-    { name: "La merienda de Lolo", short: "Entrega de zumos", copy: "Lleva una caja de zumos del Arcade Pixel al muelle de las palmas.", reward: 120, stops: [{ x: -75, z: -38, label: "Recoge los zumos en Arcade Pixel" }, { x: -150, z: 142, label: "Entrega en el muelle de las palmas" }] },
-    { name: "Postal de verano", short: "Ruta de postales", copy: "Pasa por tres lugares de la bahía y prepara una postal para los visitantes.", reward: 200, stops: [{ x: 75, z: -120, label: "Mira el Hotel Coral" }, { x: 0, z: 32, label: "Pasa por la Plaza del Faro" }, { x: 150, z: 142, label: "Termina en la Marina Palma" }] },
-    { name: "Radio Mar", short: "El disco perdido", copy: "Busca el disco en el Hotel Coral y acércalo a la radio de la plaza.", reward: 150, stops: [{ x: 75, z: -120, label: "Recoge el disco en Hotel Coral" }, { x: 0, z: 32, label: "Llévalo a Radio Mar, junto a la plaza" }] },
-    { name:"Puente de verano",short:"Mensajero de la bahía",copy:"Recoge un paquete en el centro y llévalo a Isla del Viento por el Puente Brisa.",reward:340,stops:[{x:150,z:0,label:"Recoge el paquete junto a la avenida"},{x:275,z:0,label:"Cruza el Puente Brisa"},{x:425,z:75,label:"Entrega en Parque Estrella"}]},
-    { name:"Costa Express",short:"Servicio de taxi",copy:"Usa un coche disponible para recoger a un pasajero y llevarlo al paseo de la isla.",reward:410,carOnly:true,stops:[{x:0,z:-75,label:"Recoge al pasajero en coche"},{x:350,z:0,label:"Cruza a Isla del Viento"},{x:500,z:150,label:"Deja al pasajero en Paseo Arena"}]},
-    { name:"Vuelta a la isla",short:"Ruta cronometrada",copy:"Completa el recorrido de control por Isla del Viento dentro de 100 segundos.",reward:500,carOnly:true,time:100,stops:[{x:350,z:0,label:"Salida · acceso a la isla"},{x:350,z:-150,label:"Control norte"},{x:500,z:-150,label:"Control del faro"},{x:500,z:150,label:"Control sur"},{x:350,z:0,label:"Meta · Puente Brisa"}]},
-    { name:"Luz de la bahía",short:"Paseo de exploración",copy:"Visita tres puntos de la costa. Puedes llegar andando o en coche.",reward:280,stops:[{x:-150,z:150,label:"Mirador de Palma"},{x:150,z:0,label:"Paseo marítimo"},{x:500,z:-150,label:"Vista del faro"}]}
-  ];
-  var activeMission = null, stopIndex = 0, cash = 0, running = false, velocity = 0, cameraFar = false, toastTimer = 0, elapsed = 0, missionTime=0, completed=0;
+  var cash = 0, running = false, velocity = 0, cameraFar = false, toastTimer = 0, elapsed = 0, completed=0;
   try{var saved=JSON.parse(localStorage.getItem("costa-palma-86-progress")||"{}");cash=Number(saved.cash)||0;completed=Number(saved.completed)||0;}catch(e){}
   function saveProgress(){try{localStorage.setItem("costa-palma-86-progress",JSON.stringify({cash:cash,completed:completed}));}catch(e){}}
   var keys = new Set(), oldPosition = new THREE.Vector3(), forward = new THREE.Vector3(), cameraGoal = new THREE.Vector3(), cameraLook = new THREE.Vector3();
+  var crime = window.CostaCrime.create({
+    cars:parkedCars,traffic:traffic,world:world,
+    state:function(){return {running:running,inside:inside,door:enteredDoor,pos:avatar.position,
+      actor:(inCar?player:avatar).position,inCar:inCar,player:player,speed:velocity,
+      footHeight:footHeight,keys:keys,nearDoor:!!nearEntrance()};},
+    enterCar:enterVehicle,exitCar:exitVehicle,toast:showToast,
+    mode:function(on){ui.free.classList.toggle("active",!on);ui.jobsButton.classList.toggle("active",on);},
+    changed:function(){setMissionUI();updateHud();},
+    award:function(amount,job){cash+=amount;if(job)completed++;saveProgress();},
+    vehiclesChanged:function(){crowd.setCars(parkedCars.concat(traffic.map(function(item){return item.car;})));},
+    openJobs:function(){openPanel(ui.jobs);}
+  });
+  var robinPerson=window.CostaPeople.create(6);
+  robinPerson.name="Robin";robinPerson.position.set(crime.robin.x,.18,crime.robin.z);
+  robinPerson.rotation.y=-Math.PI/2;world.add(robinPerson);
+  var robinLabelCanvas=document.createElement("canvas");robinLabelCanvas.width=384;robinLabelCanvas.height=96;
+  var robinLabelContext=robinLabelCanvas.getContext("2d");
+  robinLabelContext.fillStyle="#12313f";robinLabelContext.fillRect(0,0,384,96);
+  robinLabelContext.fillStyle="#ffd091";robinLabelContext.font="bold 34px Arial";robinLabelContext.textAlign="center";
+  robinLabelContext.fillText("ROBIN · ENCARGOS",192,60);
+  var robinLabel=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(robinLabelCanvas),depthTest:false}));
+  robinLabel.position.set(crime.robin.x,3.2,crime.robin.z);robinLabel.scale.set(6,1.5,1);world.add(robinLabel);
+  var garageRing=new THREE.Mesh(new THREE.TorusGeometry(3.8,.10,6,40),new THREE.MeshBasicMaterial({color:0x78ebc4}));
+  garageRing.rotation.x=Math.PI/2;garageRing.position.set(crime.garage.x,.23,crime.garage.z);world.add(garageRing);
   var cameraAnchor=new THREE.Vector3(),cameraDirection=new THREE.Vector3(),cameraRight=new THREE.Vector3(),cameraFocus=new THREE.Vector3();
   var cameraInitialized=false,viewYaw=0,viewPitch=.24,viewRadius=3.9,viewShoulder=.44,viewClearance=1;
   var gameHour=16.8, retro=false, radioOn=false, radioContext=null, radioTimer=null, radioStep=0;
@@ -724,24 +740,24 @@
   }
 
   function setMissionUI() {
-    document.body.classList.toggle("on-mission",!!activeMission);
-    if (!activeMission) {
+    var mission=crime.objective();
+    document.body.classList.toggle("on-mission",!!mission);
+    if (!mission) {
       ui.kicker.textContent = "A tu aire";
       ui.title.textContent = "La ciudad es tuya";
-      ui.copy.textContent = "Explora dos islas, conduce y descubre nuevos lugares. Encargos completados: "+completed+".";
-      ui.objective.textContent = "Sin prisa, sin destino";
+      ui.copy.textContent = "Habla con Robin para robar coches concretos o entra en un banco para atracarlo.";
+      ui.objective.textContent = "Robin: R · Bancos: $ en el mapa";
       ui.tag.textContent = "MODO LIBRE";
       beacon.visible = false;
       return;
     }
-    var stop = activeMission.stops[stopIndex];
-    ui.kicker.textContent = "Encargo · " + (stopIndex + 1) + "/" + activeMission.stops.length;
-    ui.title.textContent = activeMission.name;
-    ui.copy.textContent = activeMission.copy;
-    ui.objective.textContent = stop.label;
-    ui.tag.textContent = "+" + activeMission.reward + " $";
-    beacon.position.set(stop.x, .2, stop.z);
-    beacon.visible = true;
+    ui.kicker.textContent = crime.bankJob?"Atraco en curso":"Encargo de Robin";
+    ui.title.textContent = mission.title;
+    ui.copy.textContent = mission.copy;
+    ui.objective.textContent = mission.label;
+    ui.tag.textContent = mission.tag;
+    beacon.position.set(mission.target.x, .2, mission.target.z);
+    beacon.visible = !inside;
   }
   function showToast(message) {
     ui.toast.textContent = message;
@@ -750,37 +766,16 @@
     toastTimer = window.setTimeout(function () { ui.toast.classList.remove("show"); }, 2850);
   }
   function freeMode(showMessage) {
-    activeMission = null;
-    stopIndex = 0;
-    ui.free.classList.add("active");
-    ui.jobsButton.classList.remove("active");
-    setMissionUI();
+    if(!crime.cancel())return false;
     if (showMessage) showToast("Modo libre · la costa es tuya");
+    return true;
   }
   function startMission(index) {
-    activeMission = missions[index];
-    stopIndex = 0;
-    missionTime=activeMission.time||0;
-    resumeGame();
-    ui.jobsButton.classList.add("active");
-    ui.free.classList.remove("active");
-    setMissionUI();
-    showToast("Nuevo encargo: " + activeMission.short);
-  }
-  function completeStop() {
-    stopIndex++;
-    if (stopIndex >= activeMission.stops.length) {
-      cash += activeMission.reward;
-      completed++;saveProgress();
-      showToast("¡Encargo completado! +" + activeMission.reward + " $");
-      freeMode(false);
-    } else {
-      setMissionUI();
-      showToast("Perfecto. Sigue hasta la próxima parada.");
-    }
+    if(crime.start(index))resumeGame();
   }
   function buildJobs() {
-    missions.forEach(function (mission, index) {
+    ui.jobList.replaceChildren();
+    crime.contracts.forEach(function (mission, index) {
       var row = document.createElement("div");
       row.className = "job";
       var content = document.createElement("div");
@@ -820,12 +815,7 @@
     return false;
   }
   function nearestCar() {
-    var nearest=null, distance=4.4;
-    parkedCars.forEach(function(car){
-      var d=Math.hypot(avatar.position.x-car.position.x,avatar.position.z-car.position.z);
-      if(d<distance){nearest=car;distance=d;}
-    });
-    return nearest;
+    return crime.nearest({inside:inside,pos:avatar.position});
   }
   function hitsParkedCar(x,z,ignore,radius) {
     for(var i=0;i<parkedCars.length;i++){
@@ -886,10 +876,9 @@
   function canWalkHere(x,z){
     return inside?window.CostaInteriors.canWalk(inside,x,z):outdoorsClear(x,z);
   }
-  function switchVehicle() {
-    if(!running||inside) return;
-    if(inCar){
-      if(Math.abs(velocity)>2.5){showToast("Frena antes de salir del coche");return;}
+  function exitVehicle() {
+    if(!inCar)return false;
+      if(Math.abs(velocity)>2.5){showToast("Frena antes de salir del coche");return false;}
       var heading=player.rotation.y, found=false;
       for(var i=0;i<4;i++){
         var angle=heading+Math.PI/2+i*Math.PI/2;
@@ -898,35 +887,32 @@
         if(!onLand(x,z) || hitsBuilding(x,z,.15)||hitsParkedCar(x,z,player,.4))continue;
         avatar.position.set(x,.18,z);found=true;break;
       }
-      if(!found){showToast("No hay espacio para salir. Mueve un poco el coche.");return;}
+      if(!found){showToast("No hay espacio para salir. Mueve un poco el coche.");return false;}
       inCar=false;velocity=0;footYaw=wrapAngle(heading+carOrbit);footPitch=.24;avatar.rotation.set(0,heading,0);avatar.visible=true;
       player.rotation.z=0;steer=0;footHeight=.18;jumpVelocity=0;footSpeed=0;footVelocity.set(0,0,0);
       window.CostaVehicles.update(player,1,0,0,false,false,nightLevel);
       if(window.CostaCharacter&&avatar.userData.heroRig)window.CostaCharacter.reset(avatar);
       showToast("Has salido del coche");
-    }else{
-      if(footHeight>.24){showToast("Aterriza antes de subir al coche");return;}
-      var car=nearestCar();
-      if(!car){showToast("Acércate a un coche disponible para entrar");return;}
+      return true;
+  }
+  function enterVehicle(car) {
+      if(!car||inCar||inside)return;
       player=car;inCar=true;velocity=0;steer=0;carOrbit=0;carPitch=.30;carLookIdle=0;
       avatar.visible=false;footSpeed=0;footVelocity.set(0,0,0);
       showToast(player.name);
-    }
   }
-  function checkMissionStop(position) {
-    if(activeMission&&!inside){
-      if(activeMission.carOnly&&!inCar)return;
-      var stop=activeMission.stops[stopIndex];
-      if(Math.hypot(position.x-stop.x,position.z-stop.z)<8){
-        if(activeMission.time&&stopIndex===0)missionTime=activeMission.time;
-        if(activeMission.carOnly&&activeMission.short==="Servicio de taxi"&&Math.abs(velocity)>3)return;
-        completeStop();
-      }
+  function switchVehicle() {
+    if(!running||inside) return;
+    if(inCar)exitVehicle();
+    else{
+      if(footHeight>.24){showToast("Aterriza antes de subir al coche");return;}
+      var car=nearestCar();
+      if(!car){showToast("Acércate a un coche disponible para entrar");return;}
+      crime.steal(car);
     }
   }
   function walk(dt) {
     if(keys.has("q"))footYaw=wrapAngle(footYaw+dt*1.8);
-    if(keys.has("e"))footYaw=wrapAngle(footYaw-dt*1.8);
     var advance=(keys.has("w")||keys.has("arrowup")?1:0)-(keys.has("s")||keys.has("arrowdown")?1:0);
     var strafe=(keys.has("d")||keys.has("arrowright")?1:0)-(keys.has("a")||keys.has("arrowleft")?1:0);
     var move=advance!==0||strafe!==0, sprint=keys.has("shift");
@@ -958,7 +944,6 @@
       animatePerson(avatar,walkPhase,Math.min(sprint?.88:.6,footSpeed*.14));
       avatar.position.y+=footSpeed>.1&&footHeight<=.181?Math.abs(Math.sin(walkPhase))*.045:0;
     }
-    checkMissionStop(avatar.position);
   }
   function buildingCollision() {
     for (var i = 0; i < buildingColliders.length; i++) {
@@ -1002,7 +987,6 @@
       }
     }
     window.CostaVehicles.update(player,dt,velocity,steer,brake||(down&&velocity>0),up,nightLevel);
-    checkMissionStop(player.position);
   }
   function moveTraffic(dt) {
     traffic.forEach(function (item) {
@@ -1114,6 +1098,9 @@
     c.fillStyle="#777a76";
     for(var block of inside.blocks)c.fillRect(ox+(block.x-block.hw)*scale,oz+(block.z-block.hd)*scale,Math.max(1,2*block.hw*scale),Math.max(1,2*block.hd*scale));
     c.fillStyle="#ffe28a";c.fillRect(ox-4,oz+inside.D*scale-3,8,4);
+    if(inside.vault){
+      c.fillStyle="#ffca72";c.beginPath();c.arc(ox+inside.vault.x*scale,oz+inside.vault.z*scale,4,0,Math.PI*2);c.fill();
+    }
     mapArrow(c,ox+avatar.position.x*scale,oz+avatar.position.z*scale,avatar.rotation.y);
   }
   function paintMap(canvas,w,h,dpr,nearby) {
@@ -1145,7 +1132,7 @@
     for(var entrance of entrances){
       var doorMark=point(entrance.x,entrance.z);
       if(doorMark.x<0||doorMark.y<0||doorMark.x>w||doorMark.y>h)continue;
-      c.fillStyle=entrance.home?"#ffe099":"#b9eddf";
+      c.fillStyle=entrance.bank?"#ffca72":entrance.home?"#ffe099":"#b9eddf";
       c.strokeStyle=entrance.home?"#605441":"#405e61";c.lineWidth=.75;
       c.beginPath();
       if(entrance.home){
@@ -1153,9 +1140,15 @@
         c.lineTo(doorMark.x+2.2,doorMark.y+2.3);c.lineTo(doorMark.x-2.2,doorMark.y+2.3);c.lineTo(doorMark.x-2.7,doorMark.y-.6);c.closePath();
       }else c.rect(doorMark.x-2,doorMark.y-2,4,4);
       c.fill();c.stroke();
+      if(entrance.bank){
+        c.fillStyle="#ffedb6";c.font="bold 12px Arial";c.textAlign="center";c.fillText("$",doorMark.x,doorMark.y-5);
+      }
     }
-    if (activeMission) {
-      var target = activeMission.stops[stopIndex], mark = point(target.x, target.z);
+    var robinMark=point(crime.robin.x,crime.robin.z);
+    c.fillStyle="#78ebc4";c.font="bold 13px Arial";c.textAlign="center";c.fillText("R",robinMark.x,robinMark.y-3);
+    var mission=crime.objective();
+    if (mission) {
+      var target = mission.target, mark = point(target.x, target.z);
       var origin=point(roadPosition.x,roadPosition.z);
       c.strokeStyle="#ffd29b";c.lineWidth=1.2;c.setLineDash([3,3]);c.beginPath();c.moveTo(origin.x,origin.y);
       if((roadPosition.x<222&&target.x>320)||(roadPosition.x>320&&target.x<222)){
@@ -1178,6 +1171,7 @@
     mapArrow(c,me.x,me.y,actor.rotation.y+(inside?enteredDoor.yaw:0));
   }
   function updateHud() {
+    setMissionUI();
     ui.speed.textContent = Math.round(inCar?Math.abs(velocity)*3.6:footSpeed*3.6);
     ui.money.textContent = "$ " + cash.toLocaleString("es-ES");
     document.getElementById("movement-mode").textContent=inCar?"VELOCIDAD":"A PIE";
@@ -1185,20 +1179,26 @@
     document.getElementById("space-hint").textContent=inCar?"frenar":"saltar";
     document.getElementById("car-hint").textContent=inCar?"salir":!inside&&nearestCar()?"entrar al coche":"coche";
     document.body.classList.toggle("driving",inCar);
-    var door=running?nearEntrance():null;
-    ui.doorPrompt.hidden=!door;
-    if(door){
-      var caption=inside?"Salir a la calle":"Entrar · "+door.label;
+    var door=running?nearEntrance():null,interaction=crime.prompt();
+    ui.doorPrompt.hidden=!door&&!interaction;
+    ui.doorPrompt.style.setProperty("--action-progress",(interaction&&interaction.progress||0)*100+"%");
+    ui.doorPrompt.classList.toggle("acting",!!(interaction&&interaction.progress!==undefined));
+    ui.doorPrompt.querySelector("kbd").textContent=interaction?interaction.key:"E";
+    if(door||interaction){
+      var caption=interaction?interaction.text:inside?"Salir a la calle":"Entrar · "+door.label;
       if(ui.doorCaption.textContent!==caption)ui.doorCaption.textContent=caption;
     }
+    var alert=crime.status();
+    document.getElementById("wanted").textContent=(alert.heat?"★".repeat(alert.heat)+" · ":"")+alert.text+(alert.loot?" · BOTÍN "+alert.loot+" $":"");
+    document.getElementById("wanted").classList.toggle("alerted",!!alert.heat);
     var actor=inCar?player:avatar;
     document.getElementById("district-name").textContent=inside?enteredDoor.label:actor.position.x>320?"ISLA DEL VIENTO":actor.position.x>222?"PUENTE BRISA":actor.position.x>95?"MARINA PALMA":actor.position.z< -75?"DISTRITO NEÓN":"CENTRO DE PALMA";
-    if(activeMission){
-      var stop=activeMission.stops[stopIndex];
+    var mission=crime.objective();
+    if(mission){
+      var stop=mission.target;
       var roadPosition=inside?enteredDoor:actor.position;
       var dist=Math.round(Math.hypot(roadPosition.x-stop.x,roadPosition.z-stop.z));
-      ui.objective.textContent=(inside?"Sal a la calle · ":"")+stop.label+" · "+dist+" m"+(activeMission.carOnly&&!inCar?" · necesita coche":"");
-      if(activeMission.time&&stopIndex>0)ui.tag.textContent=Math.ceil(missionTime)+" s";
+      ui.objective.textContent=mission.label+(inside||crime.bankJob?"":" · "+dist+" m");
     }
   }
   var gameCanvas=renderer.domElement;
@@ -1336,7 +1336,8 @@
     }
     if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"," ","f","enter","tab","m","p","q","e"].includes(key))event.preventDefault();
     if(event.repeat)return;
-    if(key==="e"&&useDoor())return;
+    keys.add(key);
+    if(key==="e"&&(crime.interact()||useDoor()))return;
     if(key==="m"){openPanel(ui.jobs);return;}
     if(key==="tab"||key==="p"){openPanel(ui.city);return;}
     if(key==="f"||key==="enter")switchVehicle();
@@ -1375,15 +1376,13 @@
       idleAnimator.animate(avatar,{dt:dt,speed:0,elapsed:elapsed,airborne:false,headYaw:0,pitch:0,height:0});
     }
     if(inCar&&avatar.userData.soldierRig)window.CostaSoldier.sit(avatar,player,steer);
-    if(running&&activeMission&&activeMission.time&&stopIndex>0){
-      missionTime-=dt;
-      if(missionTime<=0){freeMode(false);showToast("Tiempo agotado · puedes volver a intentarlo");}
-    }
+    if(running)crime.update(dt);
     if(worldActive&&!inside){
       moveTraffic(dt);
       if(crowd.update(dt,elapsed,(inCar?player:avatar).position,inCar?player:null))velocity*=.89;
     }else if(worldActive&&inside)window.CostaInteriors.animate(inside,avatar.position,elapsed);
-    if (activeMission&&worldActive) {
+    if(worldActive)window.CostaPeople.pose(robinPerson,elapsed,0,0);
+    if (beacon.visible&&worldActive) {
       beacon.rotation.y += dt * .9;
       ring.rotation.z += dt * 1.8;
       diamond.position.y = 12.25 + Math.sin(elapsed * 3) * .35;
